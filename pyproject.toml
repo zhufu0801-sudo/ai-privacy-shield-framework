@@ -1,7 +1,7 @@
 [project]
 name = "privacy-shield-local"
 version = "0.1.1"
-description = "Local, preview-gated log redaction gateway with a mock receiver"
+description = "Local gateway that masks sensitive data before it reaches a cloud AI and restores it in the reply"
 license = "GPL-3.0-only"
 requires-python = ">=3.12,<3.14"
 dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "httpx>=0.28,<1", "pydantic>=2.10,<3", "cryptography==51.0.0", "cffi==2.1.1", "pycparser==3.12", "pypdf==7.2.0"]
