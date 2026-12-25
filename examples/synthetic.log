@@ -1,0 +1,9 @@
+2026-11-12T09:00:00Z INFO service=checkout project=ExampleSecretProject
+2026-11-12T09:00:01Z INFO user_id=customer-42 email=alice@example.test phone=13800138000
+2026-11-12T09:00:02Z ERROR host=db.internal address=10.10.1.20:5432 duration_ms=1500
+Authorization: Bearer synthetic-secret-token-123456
+2026-11-12T09:00:03Z ERROR password="synthetic password with spaces" code=DB_TIMEOUT
+Traceback (most recent call last):
+  File "C:\Users\alice\checkout\db.py", line 42, in connect
+TimeoutError: database connection timed out
+

@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "AI 隐私盾 · 网页 AI 输入面板",
+  "description": "在侧边面板里写要发给网页 AI 的内容：先在本机检查并把保密内容换成代号，再放进网页；回答里的代号在面板里换回原文。",
+  "version": "0.1.0",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvt9xQWSVwM1JMyCDadJ9OJaTd1KV6PZUC4uQpUMi8cpNPpNpRml/NAgBjVltsxZALe6rMS2d6bWikOs+aSOlG08TEol/rj5fT38LrgnRZh6lZjiu2fzREWSZvf1mAIFm7VKJD9z2llQyDHMg5velRq6lwsv2+wsqmY2UF780AR7S6nAmRRw5A+r4GrVcpJY2ZdD/xt6t78cuZMv68iiDf89quzX5jrsXANiT+Y8IqihgWfeFu72kBIpEt2o9lOvubUILzp60bejAaHDE/2YQVOAGJ5U0Nmj2fszqnOIZdsYJXgpkGdXrihXvlQL5J0BawKUTIL83bR40dHVhLQ3oKwIDAQAB",
+  "permissions": ["sidePanel", "storage", "scripting"],
+  "host_permissions": [
+    "http://127.0.0.1:8793/*",
+    "https://chatgpt.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*",
+    "https://chat.deepseek.com/*"
+  ],
+  "side_panel": {"default_path": "panel.html"},
+  "action": {"default_title": "AI 隐私盾：打开输入面板"},
+  "background": {"service_worker": "worker.js"},
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src http://127.0.0.1:8793"
+  }
+}

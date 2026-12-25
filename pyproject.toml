@@ -1,0 +1,20 @@
+[project]
+name = "privacy-shield-local"
+version = "0.1.1"
+description = "Local, preview-gated log redaction gateway with a mock receiver"
+requires-python = ">=3.12,<3.14"
+dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "httpx>=0.28,<1", "pydantic>=2.10,<3", "cryptography==51.0.0", "cffi==2.1.1", "pycparser==3.12", "pypdf==7.2.0"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["windows_only: needs Windows with its state on drive D"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]

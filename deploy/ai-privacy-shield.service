@@ -1,0 +1,34 @@
+[Unit]
+Description=AI Privacy Shield: gateway for zhizhu's cloud model requests (loopback only)
+After=network-online.target
+Wants=network-online.target
+Before=zhizhu.service
+
+[Service]
+Type=simple
+User=aishield
+Group=aishield
+WorkingDirectory=/opt/ai-privacy-shield/current
+EnvironmentFile=/etc/ai-privacy-shield/shield.env
+LoadCredential=shield-seal-key:/etc/ai-privacy-shield/seal-key
+Environment=PYTHONDONTWRITEBYTECODE=1 PYTHONUTF8=1
+ExecStart=/opt/ai-privacy-shield/current/venv/bin/python -m shield.zhizhu_gateway --state-dir /var/lib/ai-privacy-shield --upstream ${SHIELD_UPSTREAM} --port ${SHIELD_PORT}
+Restart=always
+RestartSec=2
+UMask=0077
+NoNewPrivileges=true
+CapabilityBoundingSet=
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictSUIDSGID=true
+LockPersonality=true
+ReadWritePaths=/var/lib/ai-privacy-shield
+
+[Install]
+WantedBy=multi-user.target

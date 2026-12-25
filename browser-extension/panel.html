@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>AI 隐私盾 · 输入面板</title>
+<link rel="stylesheet" href="panel.css">
+<main>
+  <header>
+    <h1>AI 隐私盾</h1>
+    <p id="site" class="site"></p>
+  </header>
+
+  <section id="pairing" hidden>
+    <h2>第一次使用：填本机密钥</h2>
+    <p>在电脑上双击“网页AI面板-复制本机密钥”，再回到这里粘贴。密钥只存在这个扩展里。</p>
+    <input id="key" type="password" autocomplete="off" spellcheck="false" aria-label="本机密钥">
+    <button id="saveKey">保存</button>
+  </section>
+
+  <section id="offline" hidden>
+    <h2>本机服务没有启动</h2>
+    <p>在电脑上双击“网页AI面板-启动”，窗口保持打开，然后点下面的按钮。服务没启动时，这个面板不能检查任何内容。</p>
+    <p id="offlineMessage" class="warn" role="status"></p>
+    <button id="retry">再试一次</button>
+    <button id="forgetKey" class="quiet">重新填本机密钥</button>
+  </section>
+
+  <section id="work" hidden>
+    <h2>1. 在这里写，不要直接写进网页</h2>
+    <textarea id="source" rows="9" placeholder="把要问的内容写在这里（或粘贴进来）"></textarea>
+    <button id="check">检查</button>
+    <button id="pickFile" class="quiet">选一个文件…</button>
+    <input id="file" type="file" hidden
+      accept=".xlsx,.xlsm,.csv,.tsv,.pdf,.docx,.pptx,.txt,.md,.log,.json,.eml,.html,.htm,.srt,.vtt,.png,.jpg,.jpeg,.bmp,.tif,.tiff,.gif">
+    <label class="option"><input id="keepNumbers" type="checkbox"> 保留价格、金额列里的数字</label>
+    <p class="hint">文件在这台电脑上读出文字、换好代号；给 AI 的是新生成的文件，不是原文件。</p>
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <div id="result" hidden>
+      <h2>2. 会发出去的是这一段</h2>
+      <pre id="masked"></pre>
+      <p id="findings"></p>
+      <ul id="notes"></ul>
+      <div id="confirmBox" hidden>
+        <p class="warn">这段内容里有“机密”级的保密词（已换成代号）。确认要发给网页 AI 吗？</p>
+        <button id="approve">确认，可以发</button>
+        <button id="refuse" class="quiet">不发</button>
+      </div>
+      <div id="takeBox" hidden>
+        <button id="insert">放进网页的输入框</button>
+        <button id="copy" class="quiet">复制</button>
+        <button id="download" class="quiet" hidden>下载遮盖后的文件</button>
+        <p class="hint">放进去以后，请在网页上自己按发送。</p>
+      </div>
+    </div>
+
+    <h2>3. 看回答</h2>
+    <p class="hint">回答里如果有 [[PS:…]] 这样的代号：在网页上选中回答后点“读取选中的回答”，或用网页自带的复制按钮复制后粘贴到下面。</p>
+    <button id="readSelection" class="quiet">读取选中的回答</button>
+    <textarea id="answer" rows="5" placeholder="也可以把回答粘贴在这里"></textarea>
+    <button id="restore">换回原文</button>
+    <pre id="restored" hidden></pre>
+    <button id="copyRestored" class="quiet" hidden>复制换回原文后的回答</button>
+    <p id="answerMessage" role="status" aria-live="polite"></p>
+
+    <footer>
+      <p id="status"></p>
+      <button id="forget" class="quiet">清空代号对照表</button>
+      <details>
+        <summary>保护范围</summary>
+        <p>只有在这个面板里写、或用“选一个文件”读进来并经过检查的内容受保护。直接在网页输入框里打字、直接上传原文件、粘贴图片都不经过隐私盾。</p>
+        <p>扩展只在你点按钮时才碰网页：往输入框里放检查过的文字，或读取你选中的文字。它不读取聊天记录，也不读取登录信息。</p>
+        <p>保密词典在电脑上的 dictionary.txt 里，改完保存即可生效。</p>
+      </details>
+    </footer>
+  </section>
+</main>
+<script src="page.js"></script>
+<script src="panel.js"></script>
+</html>

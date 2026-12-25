@@ -1,0 +1,17 @@
+.local/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+dist/
+# 状态、密钥、词典
+state/
+*.sealed
+local-key.txt
+seal-key
+shield.env
+.env
+.env.*
+dictionary.txt
+names.txt

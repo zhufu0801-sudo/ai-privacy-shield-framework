@@ -1,0 +1,4 @@
+version = "logs-v0.1"
+# Literal values only. Do not put passwords here: credentials have dedicated rules.
+sensitive_terms = ["ExampleSecretProject"]
+
