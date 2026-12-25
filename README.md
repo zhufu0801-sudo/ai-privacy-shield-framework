@@ -49,3 +49,9 @@
 - 没有操作系统级别的出口限制。
 
 设计说明见 [SECURITY_DESIGN](docs/SECURITY_DESIGN.md)（包含还没有实现的目标），依赖见 [DEPENDENCIES](docs/DEPENDENCIES.md)。
+
+## 许可证
+
+[GPL-3.0](LICENSE)。可以使用、修改和商用；把修改版发给别人时，要同样按 GPL-3.0 公开源代码。
+
+第三方依赖按各自的许可证，见 [DEPENDENCIES](docs/DEPENDENCIES.md)。
