@@ -7,7 +7,7 @@ A relay that runs on your own computer or server. Before text goes to a cloud AI
 ## See it work (Windows, about 5 minutes)
 
 1. Install [Python](https://www.python.org/downloads/) 3.12 or 3.13 if you do not have it.
-2. On this page click the green "Code" button, then "Download ZIP". Right-click the file and choose "Extract All".
+2. Download **[ai-privacy-shield-framework-main.zip](https://github.com/zhufu0801-sudo/ai-privacy-shield-framework/archive/refs/heads/main.zip)**, right-click it and choose "Extract All".
 3. Double-click `start-demo.bat`. The first run needs the internet and takes a few minutes. It then shows a made-up log before and after masking. No AI is contacted and nothing is sent.
 
 If Windows shows a blue warning the first time, click "More info", then "Run anyway". There is no installer yet, so Releases is empty.

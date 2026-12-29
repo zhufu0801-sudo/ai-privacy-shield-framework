@@ -7,7 +7,7 @@
 ## まず動きを見る（Windows、約 5 分）
 
 1. [Python](https://www.python.org/downloads/) 3.12 か 3.13 を入れます（入っていれば不要）。
-2. このページ上部の緑色の「Code」→「Download ZIP」でダウンロードし、右クリックして「すべて展開」を選びます。
+2. **[ai-privacy-shield-framework-main.zip](https://github.com/zhufu0801-sudo/ai-privacy-shield-framework/archive/refs/heads/main.zip)** をダウンロードし、右クリックして「すべて展開」を選びます。
 3. `start-demo.bat` をダブルクリックします。初回だけ、準備に数分とインターネット接続が必要です。架空のログの、置き換える前と後が表示されます。AI にはつながず、内容はどこにも送りません。
 
 初回に「WindowsによってPCが保護されました」と出たら、「詳細情報」→「実行」の順に押してください。インストーラーはまだないため、Releases は空です。
