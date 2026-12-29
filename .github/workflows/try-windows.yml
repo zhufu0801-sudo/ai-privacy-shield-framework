@@ -1,0 +1,47 @@
+# 每个 PR 都照 README 在真的 Windows 上走一遍：双击 start-demo.bat，再走完整流程。
+name: 照说明试一遍（Windows）
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  try:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: 解压到 C 盘带空格和日文的文件夹
+        run: |
+          git archive --format=zip -o "$env:RUNNER_TEMP/src.zip" HEAD
+          Expand-Archive "$env:RUNNER_TEMP/src.zip" "C:/try/デスクトップ 测试 (1)"
+      - name: 双击 start-demo.bat
+        run: |
+          Set-Location "C:/try/デスクトップ 测试 (1)"
+          foreach ($i in 1, 2) {
+            $out = "" | cmd /c start-demo.bat | Out-String
+            $out
+            $after = ($out -split 'AFTER')[1]
+            if ($after -notmatch 'PS:.+EMAIL') { throw '没有看到遮盖后的样子' }
+            if ($after -match 'alice@example.test|13800138000') { throw '遮盖后还看得到原文' }
+          }
+      - name: 完整流程（Setup.ps1、Start-Local.ps1、analyze）
+        run: |
+          Set-Location "C:/try/デスクトップ 测试 (1)"
+          powershell -ExecutionPolicy Bypass -File Setup.ps1
+          if ($LASTEXITCODE) { throw 'Setup.ps1 失败' }
+          Start-Process powershell -ArgumentList '-ExecutionPolicy Bypass -File Start-Local.ps1'
+          Start-Sleep 20
+          $env:PYTHONUTF8 = '1'
+          $out = 'SEND' | .venv/Scripts/python -m shield --state-dir .local analyze examples/synthetic.log | Out-String
+          $out
+          if ($LASTEXITCODE -or $out -notmatch '模拟分析完成') { throw '完整流程没有走完' }
