@@ -7,7 +7,7 @@
 ## 先看一眼效果（Windows，约 5 分钟）
 
 1. 装 [Python](https://www.python.org/downloads/) 3.12 或 3.13（已经有的跳过）。
-2. 点这个页面上方绿色的「Code」→「Download ZIP」，下载后右键「全部解压缩」。
+2. 下载 **[ai-privacy-shield-framework-main.zip](https://github.com/zhufu0801-sudo/ai-privacy-shield-framework/archive/refs/heads/main.zip)**，右键点它，选「全部解压缩」。
 3. 双击 `start-demo.bat`。第一次要联网装几分钟，然后会把一份编好的日志遮盖前、遮盖后的样子都显示出来。这一步不连任何 AI，内容不会发出去。
 
 第一次双击时，Windows 可能弹出蓝色的提示：点「更多信息」，再点「仍要运行」。这个项目还没有做成安装包，所以 Releases 里没有东西；想接到自己的 AI 工具上，看下面的「有哪些入口」和「安装」。
