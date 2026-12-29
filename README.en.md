@@ -44,6 +44,24 @@ Setup is described in the [Chinese README](README.md) and in `docs/` (Chinese).
 
 Search the [Issues](https://github.com/zhufu0801-sudo/ai-privacy-shield-framework/issues?q=is%3Aissue) first. If it is not there, open a new one and say what happened, how to reproduce it and what computer you use. Leave out customer names, phone numbers and keys.
 
+## Questions and answers
+
+### Does it guarantee that nothing leaks?
+
+No. It relies on rules and a dictionary, so unregistered names or reworded content can slip through, and text typed or files uploaded directly to a website never pass through it. Check before you send.
+
+### Which AI tools does it work with?
+
+Tools that let you set an OpenAI-compatible API address, web-based AI (through the browser panel), MCP tools, and [Zhizhu](https://github.com/zhufu0801-sudo/zhizhu-framework).
+
+### If the AI sees only placeholders, is the answer still readable?
+
+Yes. Placeholders carry their type, such as email, phone or price, and are turned back into the original text once the answer returns to your machine.
+
+### Is it free, and can I use it commercially?
+
+Yes to both. The license is GPL-3.0: if you give a modified version to others, you must publish its source too.
+
 ## License
 
 [GPL-3.0](LICENSE). You may use, modify and sell it. If you distribute a modified version, publish its source under GPL-3.0 too. Third-party parts are listed in [DEPENDENCIES](docs/DEPENDENCIES.md).
