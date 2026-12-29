@@ -1,8 +1,16 @@
-# AI 隐私盾（框架）
+# AI 隐私盾
 
-放在本机（或自己的服务器）上的网关：内容发给云端 AI 之前先检查，把邮箱、电话、密钥、客户名、金额、保密词换成代号，AI 的回答回来后再换回原文。
+**简体中文** ｜ [日本語](README.ja.md) ｜ [English](README.en.md)
 
-这个仓库只有框架：程序、浏览器扩展、测试和说明。不含任何真实数据、保密词典、账本或密钥；测试里的名字、邮箱和 `sk-…` 之类的密钥都是编造的。
+装在自己电脑或服务器上的「中间人」：内容发给云端 AI 之前，先把邮箱、电话、密钥、客户名、金额、保密词换成代号；AI 的回答回来后，再换回原文。
+
+## 先看一眼效果（Windows，约 5 分钟）
+
+1. 装 [Python](https://www.python.org/downloads/) 3.12 或 3.13（已经有的跳过）。
+2. 点这个页面上方绿色的「Code」→「Download ZIP」，下载后右键「全部解压缩」。
+3. 双击 `start-demo.bat`。第一次要联网装几分钟，然后会把一份编好的日志遮盖前、遮盖后的样子都显示出来。这一步不连任何 AI，内容不会发出去。
+
+第一次双击时，Windows 可能弹出蓝色的提示：点「更多信息」，再点「仍要运行」。这个项目还没有做成安装包，所以 Releases 里没有东西；想接到自己的 AI 工具上，看下面的「有哪些入口」和「安装」。
 
 ## 有什么用
 
@@ -24,17 +32,6 @@
 ```
 
 「山田」没有登记，所以没有被换掉。人名和公司名要先登记才认得出。
-
-## 日本語
-
-**AI プライバシーシールドは、クラウドの AI に送る前に機密情報を記号へ置き換える中継ソフトです。** AI の回答が戻ると、記号を元の内容に戻します。
-
-- メールアドレス、電話番号、金額、登録した会社名や機密語を自動で置き換えます。
-- 重要な言葉は、送信前に人の確認を求めるか、送信を禁止できます。
-- 読み取れない内容や検査に失敗した内容は送りません。
-- 送信の記録を残します。記録に原文は含みません。
-
-架空のデータだけで確認したもので、実際の業務ではまだ使っていません。登録していない名前や言い換えは見落とすことがあります。
 
 ## 有哪些入口
 
@@ -59,12 +56,25 @@
 
 需要 Python 3.12 或 3.13。
 
+    git clone https://github.com/zhufu0801-sudo/ai-privacy-shield-framework
+    cd ai-privacy-shield-framework
     python -m venv .venv
     .venv\Scripts\pip install -r requirements.lock        # Linux：.venv/bin/pip
 
-先看一遍完整流程（只用本机的模拟接收端，不连任何 AI 服务）：Windows 运行 `Setup.ps1`，再运行 `Start-Local.ps1`。接口见 [API.md](API.md)。
+只看遮盖效果，不启动服务：
 
-各入口的 Windows 启动脚本在 `tools/`。在 Windows 上，状态目录必须在 D 盘，默认是 `D:\AI-Privacy-Shield\state`；没有 D 盘的电脑要先改代码里的这条限制。
+    .venv\Scripts\python -m shield scan examples\synthetic.log
+
+走一遍完整流程（遮盖、发出、收回答），用的是本机的模拟接收端，不连任何 AI 服务：
+
+    powershell -ExecutionPolicy Bypass -File Setup.ps1
+    powershell -ExecutionPolicy Bypass -File Start-Local.ps1
+
+看到 `Gateway ready` 以后，另开一个窗口运行下面这句，看过预览再输入 `SEND`：
+
+    .venv\Scripts\python -m shield --state-dir .local analyze examples\synthetic.log
+
+接口见 [API.md](API.md)。各入口的 Windows 启动脚本在 `tools/`。在 Windows 上，这些入口的状态目录必须在 D 盘，默认是 `D:\AI-Privacy-Shield\state`；没有 D 盘的电脑要先改代码里的这条限制。上面的试用不受这条限制。
 
 ## 测试
 
@@ -81,6 +91,14 @@
 - 没有操作系统级别的出口限制。
 
 设计说明见 [SECURITY_DESIGN](docs/SECURITY_DESIGN.md)（包含还没有实现的目标），依赖见 [DEPENDENCIES](docs/DEPENDENCIES.md)。
+
+## 里面有什么、没有什么
+
+这个仓库是框架：程序、浏览器扩展、测试和说明。不含任何真实数据、保密词典、账本或密钥；测试里的名字、邮箱和 `sk-…` 之类的密钥都是编造的。
+
+## 出了问题
+
+先在 [Issues](https://github.com/zhufu0801-sudo/ai-privacy-shield-framework/issues?q=is%3Aissue) 里搜一下有没有一样的；没有就新建一条，按里面的格子写：发生了什么、怎么做会出现、用的什么电脑。请不要写客户名、电话和密钥。
 
 ## 许可证
 
